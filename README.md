@@ -1,61 +1,88 @@
-# make-the-film
+<h1 align="center">
+  <img src=".github/media/banner.jpg" alt="make-the-film: Sumi-e ink, 16-bit pixel art, 3D voxels, ray-marched canyon, and particle storm dragon — all written in code" width="100%">
+</h1>
 
-An Agent Skill for coding agents that make short films and motion pieces with synced picture and sound from an open brief.
+<p align="center">
+  <a href="https://github.com/JamesDimachkie/make-the-film/actions/workflows/ci.yml"><img src="https://github.com/JamesDimachkie/make-the-film/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue" alt="License: Apache-2.0"></a>
+  <a href="skills/make-the-film/SKILL.md"><img src="https://img.shields.io/badge/SKILL.md-54%20lines-111111" alt="SKILL.md: 54 lines"></a>
+</p>
 
-<!-- Announcement media slot: drop hero poster/video link here once the announcement cut is approved -->
+<h3 align="center">One line in. One film out.</h3>
 
-## What it does
+<p align="center">
+  A 54-line Agent Skill for coding agents making short films and motion pieces from scratch — custom renderers, synthesized audio on the same clock, zero video frameworks, zero templates.
+</p>
 
-`make-the-film` governs how an agent works from first frame to final export while leaving every creative choice — subject, look, pacing, renderer, and sound — to the maker.
+<p align="center">
+  <img src=".github/media/preview.webp" alt="Excerpts from a 92-second film made with make-the-film across six custom code renderers: sumi-e ink, 16-bit pixel art, 3D voxels, ray-marched gorge, particle storm dragon, and cloud calligraphy" width="84%">
+</p>
 
-1. **Find what happens.** Pick an animate subject and one causal sequence ("this happens, so that happens"), then render a first frame within minutes.
-2. **Proof your biggest doubt.** Test the riskiest transition or contact point directly before building out the rest.
-3. **Build to a workprint.** Get the full timeline running end to end with synced sound early, and keep that workprint as a baseline.
-4. **Look, name, change.** Inspect frames where films break (first frame, last frame, every join, fast motion, small text), name what a viewer would miss, and fix the cause.
-5. **Deliver what you saw.** Verify the finished file by measurement (clean decode, exact duration, A/V sync, loudness and true-peak headroom) and by eye on decoded frames, reporting unheard audio honestly.
+<p align="center">
+  <em>Excerpts from a 92-second announcement film made with this skill from a single short prompt — six custom renderers written in Python, NumPy, and OpenGL shaders, plus a synthesized stereo score. No video generation models, no Blender, no Remotion.</em>
+</p>
 
-## Contents
-
-- [skills/make-the-film/SKILL.md](skills/make-the-film/SKILL.md) — the core five-step workflow.
-- [skills/make-the-film/TOOLING.md](skills/make-the-film/TOOLING.md) — tested notes on headless Linux NVIDIA OpenGL/EGL, `ffmpeg` encoding, decode/loudness checks, contact sheets, and blind-audio reporting.
-- [examples/prompts.md](examples/prompts.md) — short open briefs and optional workflow notes.
+---
 
 ## Install
 
-### Skills CLI (Claude Code, Codex, Cursor, Gemini CLI, Copilot, and others)
+In a terminal with Node.js (works with Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot, OpenCode, and any agent that reads [Agent Skills](https://agentskills.io)):
 
 ```bash
 npx skills add JamesDimachkie/make-the-film
 ```
 
-### Manual install
+Or copy [skills/make-the-film/](skills/make-the-film/SKILL.md) directly into your agent's skills directory (`~/.claude/skills/make-the-film`, `~/.agents/skills/make-the-film`, or `.agents/skills/make-the-film` inside a project).
 
-Copy `skills/make-the-film/` into your agent's skills directory (for example, `~/.claude/skills/make-the-film`, `~/.agents/skills/make-the-film`, or `.agents/skills/make-the-film` inside a project).
+## How it works
+
+`make-the-film` governs **how** the agent works while leaving every creative decision — subject, aesthetic, pacing, renderer, and sound — to the maker. No palettes, fonts, tempos, or style templates are hardcoded.
+
+| Step | What the agent does | Done when |
+|---|---|---|
+| **0. What counts** | Picks an animate subject where things act, react, and change one another rather than a static object turning under nice light. | Subject has real motion and causality. |
+| **1. Find what happens** | States the film in two sentences (`"this happens, so that happens"`) and renders a first image within minutes. | Causal arc locked and a first frame inspected. |
+| **2. Proof your biggest doubt** | Tests the riskiest visual, contact point, or transition cheaply before building out the rest. | Doubt confirmed or staging revised from what the test showed. |
+| **3. Build to a workprint** | Gets the full timeline running end to end with synced sound early, keeping the workprint as a baseline. | Full cut plays end to end with sound and inspected frames. |
+| **4. Look, name, change** | Inspects where films break (first frame, last frame, every join, fast motion, small text), names what a viewer would miss, and fixes the root cause. | Nothing unresolved remains across the cut. |
+| **5. Deliver what you saw** | Verifies the exported file by measurement (clean decode, exact duration, A/V sync, loudness/peak headroom) and by eye on decoded frames, reporting unheard audio honestly. | Clean master + editable sources verified on the final file. |
 
 ## Usage
 
-Give your agent a short, open brief of one or two sentences and let it load `make-the-film`:
+Give your coding agent one or two plain sentences describing what you want and let it load `make-the-film`:
 
 > Make a fast-paced 10-second animated miniature world or character piece with an instant frame-one hook and a twist payoff.
 
-Two optional notes below a `---` divider pair well with an open brief:
+Two optional operational notes below a `---` divider pair well with an open brief:
 
-- **Custom renderer:** Ask the agent to write the renderer for the film in its own code (using low-level libraries such as NumPy, OpenGL, CUDA, Skia, Cairo, or Pillow, with `ffmpeg` for encoding) rather than using a 3D package or video framework.
+- **Custom renderer:** Tell the agent to write the renderer for the film in its own code (using low-level libraries such as NumPy, OpenGL, CUDA, Skia, Cairo, or Pillow, with `ffmpeg` for encoding) rather than using a 3D package or video framework.
 - **Workprint gate:** Ask for a lower-resolution workprint with synced stereo sound (for example, `960x540`) and pause for review before rendering a `1920x1080` master.
 
 See [examples/prompts.md](examples/prompts.md) for more starting prompts.
+
+## Repository layout
+
+```text
+make-the-film/
+├── skills/make-the-film/
+│   ├── SKILL.md          # 54-line core five-step workflow
+│   └── TOOLING.md        # Headless Linux NVIDIA EGL, ffmpeg checks, blind-audio notes
+├── examples/
+│   └── prompts.md        # Sample open briefs and optional workflow notes
+└── .github/
+    ├── media/            # README hero banner and animated showcase preview
+    ├── scripts/          # Automated skill structure and hygiene checks
+    └── workflows/ci.yml  # GitHub Actions validation
+```
 
 ## Requirements
 
 - `ffmpeg` and `ffprobe` on `PATH`
 - Optional: a Linux NVIDIA GPU with headless EGL or CUDA for hardware-accelerated rendering (see [skills/make-the-film/TOOLING.md](skills/make-the-film/TOOLING.md))
 
-## Contributing and security
+## Contributing, security, and license
 
-- See [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request.
-- See [SECURITY.md](SECURITY.md) for local execution scope and private vulnerability reporting.
-- See [CHANGELOG.md](CHANGELOG.md) for release notes.
-
-## License
-
-Apache-2.0. See [LICENSE](LICENSE).
+- [CONTRIBUTING.md](CONTRIBUTING.md) — evidence-based changes, no aesthetic parameter creep, and local validation (`python .github/scripts/check_skill.py`).
+- [SECURITY.md](SECURITY.md) — local-only execution scope and private vulnerability reporting.
+- [CHANGELOG.md](CHANGELOG.md) — release history.
+- [LICENSE](LICENSE) — Apache-2.0.

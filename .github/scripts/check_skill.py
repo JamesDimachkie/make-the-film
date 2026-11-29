@@ -31,6 +31,7 @@ HYGIENE_PATTERNS = [
 ]
 
 LINK_RE = re.compile(r"\[[^\]]+\]\(([^)#]+)(?:#[^)]*)?\)")
+SRC_RE = re.compile(r"""(?:src|href)=["']([^"'#]+)(?:#[^"']*)?["']""")
 
 
 def check_frontmatter(skill_md: pathlib.Path, errors: list[str]) -> None:
@@ -72,7 +73,7 @@ def check_files(errors: list[str]) -> None:
                 if rx.search(text):
                     errors.append(f"Hygiene check failed ({label}) in {rel}")
         if path.suffix.lower() == ".md":
-            for target in LINK_RE.findall(text):
+            for target in list(LINK_RE.findall(text)) + list(SRC_RE.findall(text)):
                 if target.startswith(("http://", "https://", "mailto:")):
                     continue
                 resolved = (path.parent / target).resolve()
