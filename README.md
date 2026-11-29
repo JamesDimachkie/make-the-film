@@ -25,7 +25,7 @@ An Agent Skill for coding agents that make short films and motion pieces with sy
 ### Skills CLI (Claude Code, Codex, Cursor, Gemini CLI, Copilot, and others)
 
 ```bash
-npx skills add <owner>/make-the-film
+npx skills add JamesDimachkie/make-the-film
 ```
 
 ### Manual install
