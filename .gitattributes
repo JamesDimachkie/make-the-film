@@ -2,6 +2,7 @@
 *.mp4 binary
 *.mov binary
 *.gif binary
+*.webp binary
 *.png binary
 *.jpg binary
 *.wav binary
