@@ -1,25 +1,25 @@
 <h1 align="center">
-  <img src=".github/media/banner.jpg" alt="make-the-film: Sumi-e ink, 16-bit pixel art, 3D voxels, ray-marched canyon, and particle storm dragon — all written in code" width="100%">
+  <img src=".github/media/banner.jpg" alt="make-the-film: Sumi-e ink, 16-bit pixel art, 3D voxels, stop-motion claymation, volumetric fur, and a ray-marched canyon storm dragon — all written in code" width="100%">
 </h1>
 
 <p align="center">
-  <a href="https://github.com/JamesDimachkie/make-the-film/actions/workflows/ci.yml"><img src="https://github.com/JamesDimachkie/make-the-film/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://agentskills.io"><img src="https://img.shields.io/badge/Agent%20Skill-agentskills.io-111111" alt="Agent Skill"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue" alt="License: Apache-2.0"></a>
-  <a href="skills/make-the-film/SKILL.md"><img src="https://img.shields.io/badge/SKILL.md-54%20lines-111111" alt="SKILL.md: 54 lines"></a>
+  <a href="skills/make-the-film/SKILL.md"><img src="https://img.shields.io/badge/SKILL.md-57%20lines-111111" alt="SKILL.md: 57 lines"></a>
 </p>
 
 <h3 align="center">One line in. One film out.</h3>
 
 <p align="center">
-  A 54-line Agent Skill for coding agents making short films and motion pieces from scratch — custom renderers, synthesized audio on the same clock, zero video frameworks, zero templates.
+  A 57-line Agent Skill for coding agents making short films and motion pieces from scratch — custom renderers, synthesized audio on the same clock, zero video frameworks, zero templates.
 </p>
 
 <p align="center">
-  <img src=".github/media/preview.webp" alt="Excerpts from a 92-second film made with make-the-film across six custom code renderers: sumi-e ink, 16-bit pixel art, 3D voxels, ray-marched gorge, particle storm dragon, and cloud calligraphy" width="84%">
+  <img src=".github/media/preview.webp" alt="Excerpts from a 32-second film made with make-the-film across custom code renderers: sumi-e ink, 16-bit pixel art, 3D voxels, stop-motion claymation, volumetric fur, ray-marched canyon, and particle storm dragon" width="84%">
 </p>
 
 <p align="center">
-  <em>Excerpts from a 92-second announcement film made with this skill from a single short prompt — six custom renderers written in Python, NumPy, and OpenGL shaders, plus a synthesized stereo score. No video generation models, no Blender, no Remotion.</em>
+  <em>Excerpts from a 32-second announcement film made with this skill — sumi-e fluid ink, 16-bit pixel art, 3D voxels, stop-motion claymation, volumetric fur, a ray-marched canyon, and a particle storm dragon, all written in Python, NumPy, and OpenGL/GLSL shaders with a synthesized stereo score. No video generation models, no Blender, no Remotion.</em>
 </p>
 
 ---
@@ -65,8 +65,8 @@ See [examples/prompts.md](examples/prompts.md) for more starting prompts.
 ```text
 make-the-film/
 ├── skills/make-the-film/
-│   ├── SKILL.md          # 54-line core five-step workflow
-│   └── TOOLING.md        # Headless Linux NVIDIA EGL, ffmpeg checks, blind-audio notes
+│   ├── SKILL.md          # 57-line core five-step workflow
+│   └── TOOLING.md        # Cloud/local GPU headroom, headless NVIDIA EGL, ffmpeg checks
 ├── examples/
 │   └── prompts.md        # Sample open briefs and optional workflow notes
 └── .github/
@@ -78,7 +78,7 @@ make-the-film/
 ## Requirements
 
 - `ffmpeg` and `ffprobe` on `PATH`
-- Optional: a Linux NVIDIA GPU with headless EGL or CUDA for hardware-accelerated rendering (see [skills/make-the-film/TOOLING.md](skills/make-the-film/TOOLING.md))
+- **Recommended for best results: a strong local or cloud NVIDIA GPU** (for example an L4, A100, H100, or RTX workstation/cloud VM with headless EGL or CUDA; see [skills/make-the-film/TOOLING.md](skills/make-the-film/TOOLING.md)). Fast GPU frame times let the agent iterate freely on complex shaders, volumetric effects, and motion blur across multiple review passes instead of settling for one slow CPU render. CPU-only machines work too, especially for crisp 2D, pixel, or vector films.
 
 ## Contributing, security, and license
 

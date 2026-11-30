@@ -52,6 +52,17 @@ def check_frontmatter(skill_md: pathlib.Path, errors: list[str]) -> None:
         errors.append("SKILL.md frontmatter must include a descriptive 'description'")
 
 
+def check_line_count_sync(skill_md: pathlib.Path, readme_md: pathlib.Path, errors: list[str]) -> None:
+    actual = len(skill_md.read_text(encoding="utf-8").splitlines())
+    readme = readme_md.read_text(encoding="utf-8")
+    for m in re.finditer(r"SKILL\.md(?::\s*|-)(\d+)(?:%20|\s+)lines|\b(\d+)-line\b", readme):
+        claimed = int(m.group(1) or m.group(2))
+        if claimed != actual:
+            errors.append(
+                f"README.md claims SKILL.md is {claimed} lines, but actual count is {actual}"
+            )
+
+
 def check_files(errors: list[str]) -> None:
     for req in REQUIRED_FILES:
         if not req.is_file():
@@ -85,8 +96,11 @@ def main() -> int:
     errors: list[str] = []
     check_files(errors)
     skill_md = SKILL_DIR / "SKILL.md"
+    readme_md = ROOT / "README.md"
     if skill_md.is_file():
         check_frontmatter(skill_md, errors)
+    if skill_md.is_file() and readme_md.is_file():
+        check_line_count_sync(skill_md, readme_md, errors)
     if errors:
         print("FAIL:")
         for e in errors:

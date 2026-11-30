@@ -2,6 +2,10 @@
 
 Reached from `SKILL.md` when you can name what you need. Everything here is about how to make a part, and none of it is a reason to change what the film is.
 
+## Hardware and cloud GPUs
+
+A strong local or cloud GPU (such as a Linux NVIDIA L4, A100, H100, or workstation GPU) makes a large practical difference — not just on the final render, but because fast frame times buy more passes in step 4. Shaders, signed-distance-field geometry, volumetric fur or clouds, fluid simulations, and multi-sample motion blur run orders of magnitude faster on GPU than CPU. If you are on a CPU-only machine and cannot move to a GPU box, pick lighter 2D, vector, or pixel renderers that still let you iterate quickly rather than spending the run on one slow pass.
+
 ## Bringing in a heavier means
 
 1. **See what really runs.** A headless graphics context often opens on a software renderer even when a GPU is installed. Print the renderer or device string before you trust a speed.
