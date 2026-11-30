@@ -1,6 +1,7 @@
 ---
 name: make-the-film
 description: How to work when making a short film or motion piece with picture and sound from an open brief, such as a one-line prompt, a launch film, a title sequence or a showreel. Use when the film is yours to make end to end.
+license: Apache-2.0
 ---
 
 # Make the film
@@ -52,3 +53,5 @@ Done when the delivered file decodes in full at the right length, its sound line
 ## Tools
 
 `TOOLING.md`, beside this file, holds tested facts about rendering, encoding and sound. Open it when you can name what you need from it: something a shot must do that your current means cannot, or a question about what this machine really runs. It answers questions about means. What the film is stays with you, so when a tool, a template or a checker starts deciding that, set it aside and go back to step 4.
+
+For shader-heavy, volumetric or high-resolution 3D work, a strong local or cloud GPU produces far better results because fast renders buy more look-and-fix passes in step 4. When running on CPU alone, match the renderer to what the machine can iterate on quickly.
