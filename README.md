@@ -79,6 +79,7 @@ make-the-film/
 
 - `ffmpeg` and `ffprobe` on `PATH`
 - **Recommended for best results: a strong local or cloud NVIDIA GPU** (for example an L4, A100, H100, or RTX workstation/cloud VM with headless EGL or CUDA; see [skills/make-the-film/TOOLING.md](skills/make-the-film/TOOLING.md)). Fast GPU frame times let the agent iterate freely on complex shaders, volumetric effects, and motion blur across multiple review passes instead of settling for one slow CPU render. CPU-only machines work too, especially for crisp 2D, pixel, or vector films.
+- **No strong GPU of your own?** [colab-gpu](https://github.com/JamesDimachkie/colab-gpu) is a companion skill: your agent rents a Google Colab GPU, runs the renders there, and brings every frame home.
 
 ## Contributing, security, and license
 
