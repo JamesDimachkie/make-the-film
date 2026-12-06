@@ -22,6 +22,10 @@
   <em>Excerpts from a 32-second announcement film made with this skill — sumi-e fluid ink, 16-bit pixel art, 3D voxels, stop-motion claymation, volumetric fur, a ray-marched canyon, and a particle storm dragon, all written in Python, NumPy, and OpenGL/GLSL shaders with a synthesized stereo score. No video generation models, no Blender, no Remotion.</em>
 </p>
 
+<p align="center">
+  <a href="https://x.com/Jimosax/status/2127275816841310270"><strong>Watch the full 32-second film, with sound, on X</strong></a>
+</p>
+
 **Why from scratch?** Whatever an agent is handed shows up in the film. In 19 test runs of one prompt, starter code copied itself into all 10 films that saw it and none of the 9 that didn't, and the films agents built in Blender or a video framework were weaker than the ones they wrote from scratch. So the recommended setup below has the agent write the renderer and the stereo score for each film itself, on one clock: that is where the range of looks above comes from, and why the sound hits when the picture does.
 
 ---
