@@ -20,6 +20,8 @@ REQUIRED_FILES = [
 
 TEXT_EXTS = {".md", ".py", ".yml", ".yaml", ".json", ".txt"}
 TEXT_NAMES = {"LICENSE", ".gitignore", ".gitattributes"}
+# Local folders that are never part of the repository (see .gitignore).
+SKIP_DIRS = {".git", ".venv", "node_modules", "__pycache__", "renders", "out", "work"}
 
 # Guard against accidental local paths or credentials slipping into tracked files.
 HYGIENE_PATTERNS = [
@@ -55,8 +57,13 @@ def check_frontmatter(skill_md: pathlib.Path, errors: list[str]) -> None:
 def check_line_count_sync(skill_md: pathlib.Path, readme_md: pathlib.Path, errors: list[str]) -> None:
     actual = len(skill_md.read_text(encoding="utf-8").splitlines())
     readme = readme_md.read_text(encoding="utf-8")
-    for m in re.finditer(r"SKILL\.md(?::\s*|-)(\d+)(?:%20|\s+)lines|\b(\d+)-line\b", readme):
-        claimed = int(m.group(1) or m.group(2))
+    pattern = re.compile(
+        r"SKILL\.md(?::\s*|-)(\d+)(?:%20|\s+)lines"
+        r"|\b(\d+)-line\b"
+        r"|\bcomplete\s+at\s+(\d+)\s+lines\b"
+    )
+    for m in pattern.finditer(readme):
+        claimed = int(m.group(1) or m.group(2) or m.group(3))
         if claimed != actual:
             errors.append(
                 f"README.md claims SKILL.md is {claimed} lines, but actual count is {actual}"
@@ -69,7 +76,7 @@ def check_files(errors: list[str]) -> None:
             errors.append(f"Missing required file: {req.relative_to(ROOT)}")
 
     for path in sorted(ROOT.rglob("*")):
-        if not path.is_file() or ".git" in path.parts:
+        if not path.is_file() or SKIP_DIRS.intersection(path.relative_to(ROOT).parts):
             continue
         is_text = path.suffix.lower() in TEXT_EXTS or path.name in TEXT_NAMES
         if not is_text:
