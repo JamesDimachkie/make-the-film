@@ -44,7 +44,7 @@ Or copy [skills/make-the-film/](skills/make-the-film) directly into your agent's
 
 | Step | What the agent does | Done when |
 |---|---|---|
-| **0. What counts** | Picks an animate subject where things act, react, and change one another rather than a static object turning under nice light. | Subject has real motion and causality. |
+| **What counts** | Picks an animate subject where things act, react, and change one another rather than a static object turning under nice light. | Subject has real motion and causality. |
 | **1. Find what happens** | States the film in two sentences (`"this happens, so that happens"`) and renders a first image within minutes. | Causal arc locked and a first frame inspected. |
 | **2. Proof your biggest doubt** | Tests the riskiest visual, contact point, or transition cheaply before building out the rest. | Doubt confirmed or staging revised from what the test showed. |
 | **3. Build to a workprint** | Gets the full timeline running end to end with synced sound early, keeping the workprint as a baseline. | Full cut plays end to end with sound and inspected frames. |
@@ -72,7 +72,7 @@ make-the-film/
 │   ├── SKILL.md          # 57-line core five-step workflow
 │   └── TOOLING.md        # Cloud/local GPU headroom, headless NVIDIA EGL, ffmpeg checks
 ├── examples/
-│   └── prompts.md        # Sample open briefs and optional workflow notes
+│   └── prompts.md        # Sample open briefs and workflow notes
 └── .github/
     ├── media/            # README hero banner and animated showcase preview
     ├── scripts/          # Automated skill structure and hygiene checks
@@ -83,7 +83,7 @@ make-the-film/
 
 - `ffmpeg` and `ffprobe` on `PATH`
 - **Recommended for best results: a strong local or cloud NVIDIA GPU** (for example an L4, A100, H100, or RTX workstation/cloud VM with headless EGL or CUDA; see [skills/make-the-film/TOOLING.md](skills/make-the-film/TOOLING.md)). Fast GPU frame times let the agent iterate freely on complex shaders, volumetric effects, and motion blur across multiple review passes instead of settling for one slow CPU render. CPU-only machines work too, especially for crisp 2D, pixel, or vector films.
-- **No strong GPU of your own?** [colab-gpu](https://github.com/JamesDimachkie/colab-gpu) is a companion skill: your agent rents a Google Colab GPU, runs the renders there, and brings every frame home.
+- **No strong GPU of your own?** [colab-gpu](https://github.com/JamesDimachkie/colab-gpu) is a companion skill: your agent rents a Google Colab GPU through Google's own Colab MCP server, on your Colab plan, runs the renders there, and brings every frame home.
 
 ## Contributing, security, and license
 
