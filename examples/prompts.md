@@ -22,9 +22,9 @@
 
 > Make a 15-second opening title sequence for a sci-fi anthology, grounded in one physical phenomenon that evolves from start to finish.
 
-## Optional operational notes
+## Operational notes
 
-Add these below a `---` divider when you want tighter workflow control without constraining the creative idea:
+Add these below a `---` divider. Neither constrains the creative idea. The first is recommended for the widest visual range; the second is optional:
 
-- **Custom renderer:** `Build this film with your own code using low-level libraries (NumPy, OpenGL, CUDA, Skia, Cairo, Pillow) and ffmpeg for encoding, rather than a 3D package or video framework.`
+- **Custom renderer (recommended):** `Build this film with your own code using low-level libraries (NumPy, OpenGL, CUDA, Skia, Cairo, Pillow) and ffmpeg for encoding, rather than a 3D package or video framework.`
 - **Two-stage review:** `Deliver a 960x540 workprint with synced stereo sound first and pause for review before rendering the 1920x1080 master.`

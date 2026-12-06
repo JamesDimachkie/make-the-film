@@ -22,6 +22,8 @@
   <em>Excerpts from a 32-second announcement film made with this skill — sumi-e fluid ink, 16-bit pixel art, 3D voxels, stop-motion claymation, volumetric fur, a ray-marched canyon, and a particle storm dragon, all written in Python, NumPy, and OpenGL/GLSL shaders with a synthesized stereo score. No video generation models, no Blender, no Remotion.</em>
 </p>
 
+**Why from scratch?** Whatever an agent is handed shows up in the film. In 19 test runs of one prompt, starter code copied itself into all 10 films that saw it and none of the 9 that didn't, and the films agents built in Blender or a video framework were weaker than the ones they wrote from scratch. So the agent writes the renderer and the stereo score for each film itself, on one clock: that is where the range of looks above comes from, and why the sound hits when the picture does.
+
 ---
 
 ## Install
@@ -38,6 +40,8 @@ Or copy [skills/make-the-film/](skills/make-the-film/SKILL.md) directly into you
 
 `make-the-film` governs **how** the agent works while leaving every creative decision — subject, aesthetic, pacing, renderer, and sound — to the maker. No palettes, fonts, tempos, or style templates are hardcoded.
 
+[SKILL.md](skills/make-the-film/SKILL.md) is complete at 57 lines, by design. It replaced a 36,000-word skill that lost to a one-sentence prompt, and three sensible checks added later lost 5 of 6 blind comparisons and came back out. It stays one working loop instead of a growing library of presets.
+
 | Step | What the agent does | Done when |
 |---|---|---|
 | **0. What counts** | Picks an animate subject where things act, react, and change one another rather than a static object turning under nice light. | Subject has real motion and causality. |
@@ -53,10 +57,10 @@ Give your coding agent one or two plain sentences describing what you want and l
 
 > Make a fast-paced 10-second animated miniature world or character piece with an instant frame-one hook and a twist payoff.
 
-Two optional operational notes below a `---` divider pair well with an open brief:
+Below a `---` divider, one operational note is recommended and one is optional:
 
-- **Custom renderer:** Tell the agent to write the renderer for the film in its own code (using low-level libraries such as NumPy, OpenGL, CUDA, Skia, Cairo, or Pillow, with `ffmpeg` for encoding) rather than using a 3D package or video framework.
-- **Workprint gate:** Ask for a lower-resolution workprint with synced stereo sound (for example, `960x540`) and pause for review before rendering a `1920x1080` master.
+- **Custom renderer (recommended, for the widest visual range):** Tell the agent to write the renderer for the film in its own code (using low-level libraries such as NumPy, OpenGL/GLSL, CUDA, Skia, Cairo, or Pillow, with `ffmpeg` for encoding) rather than reaching for a 3D package or video framework.
+- **Workprint gate (optional):** Ask for a lower-resolution workprint with synced stereo sound (for example, `960x540`) and pause for review before rendering a `1920x1080` master.
 
 See [examples/prompts.md](examples/prompts.md) for more starting prompts.
 
