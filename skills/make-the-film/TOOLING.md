@@ -18,19 +18,19 @@ A strong local or cloud GPU (such as a Linux NVIDIA L4, A100, H100, or workstati
 
 Measured on headless Linux NVIDIA machines. Where a host environment sheet exists for the machine you are on, use it as the newer source.
 
-- **GPU for headless OpenGL.** The default EGL context is the CPU renderer (`llvmpipe`) even though `nvidia-smi` shows the GPU. Write a vendor file containing `{"file_format_version":"1.0.0","ICD":{"library_path":"libEGL_nvidia.so.0"}}`, then set `__EGL_VENDOR_LIBRARY_FILENAMES` to that file's absolute path and `LD_LIBRARY_PATH=/usr/lib64-nvidia`. One reference 1080p scene took 0.39 ms a frame on the GPU and 66 ms on the CPU renderer.
+- **GPU for headless OpenGL.** On headless Linux NVIDIA containers, the default EGL context can fall back to the CPU renderer (`llvmpipe`) even when `nvidia-smi` shows the GPU. Write a vendor file containing `{"file_format_version":"1.0.0","ICD":{"library_path":"libEGL_nvidia.so.0"}}`, then set `__EGL_VENDOR_LIBRARY_FILENAMES` to that file's absolute path and prepend the NVIDIA library directory to `LD_LIBRARY_PATH` (`/usr/lib64-nvidia` on Google Colab). One reference 1080p scene took 0.39 ms a frame on the GPU and 66 ms on the CPU renderer.
 - **Encoded sound peaks higher than its source.** A film's AAC track can exceed the peak of the WAV it came from. Measure the delivered file.
 - **A sharp still hides motion faults.** Doubled edges from too few shutter samples show only in fast motion at delivery size.
 - **A shader input that is declared and never read can be compiled away.** Binding it by name then fails. Read it in the shader.
 
 ## Tested commands
 
-- Frames to a film: pipe raw RGB frames into `ffmpeg` (`h264_nvenc` on a GPU, `libx264` otherwise) and set the colour tags.
+- Frames to a film: pipe raw RGB frames into `ffmpeg` (use `h264_nvenc` on GPUs with NVENC such as T4, L4, or G4 RTX PRO 6000, and `libx264` on CPU or compute-only GPUs such as A100 or H100) and set the colour tags.
 - Describe a file: `ffprobe -v error -show_streams -show_format film.mp4`
 - Decode check, silent when clean: `ffmpeg -v error -xerror -i film.mp4 -map 0:v:0 -map 0:a:0 -f null -`
 - New sound on a finished picture: `ffmpeg -i film.mp4 -i score.wav -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac new.mp4`
 - Loudness and true peak: `ffmpeg -hide_banner -nostats -i film.mp4 -map 0:a:0 -af ebur128=peak=true -f null -`
-- A sheet of frames across a clip: `ffmpeg -i film.mp4 -vf "fps=2,scale=480:-1,tile=6x5" -frames:v 1 sheet.png`
+- Paginated sheets across a full clip (30 tiles per sheet at 2 fps): `ffmpeg -i film.mp4 -vf "fps=2,scale=480:-1,tile=6x5" sheet-%03d.png`
 
 ## Sound you cannot hear
 

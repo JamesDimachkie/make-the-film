@@ -14,10 +14,10 @@
 Run the repository validation script from the root directory:
 
 ```bash
-python .github/scripts/check_skill.py
+python .github/scripts/check_skill.py   # python3 where there is no python command
 ```
 
-CI runs this script automatically on every push and pull request.
+CI runs this script automatically on pushes to `main` and on pull requests.
 
 ## Privacy
 

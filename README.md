@@ -34,7 +34,7 @@ In a terminal with Node.js (works with Claude Code, Codex, Cursor, Gemini CLI, G
 npx skills add JamesDimachkie/make-the-film
 ```
 
-Or copy [skills/make-the-film/](skills/make-the-film/SKILL.md) directly into your agent's skills directory (`~/.claude/skills/make-the-film`, `~/.agents/skills/make-the-film`, or `.agents/skills/make-the-film` inside a project).
+Or copy [skills/make-the-film/](skills/make-the-film) directly into your agent's skills directory (`~/.claude/skills/make-the-film`, `~/.agents/skills/make-the-film`, or `.agents/skills/make-the-film` inside a project).
 
 ## How it works
 
@@ -88,6 +88,6 @@ make-the-film/
 ## Contributing, security, and license
 
 - [CONTRIBUTING.md](CONTRIBUTING.md) — evidence-based changes, no aesthetic parameter creep, and local validation (`python .github/scripts/check_skill.py`).
-- [SECURITY.md](SECURITY.md) — local-only execution scope and private vulnerability reporting.
+- [SECURITY.md](SECURITY.md) — execution scope (your machine or a cloud runtime you connect) and private vulnerability reporting.
 - [CHANGELOG.md](CHANGELOG.md) — release history.
 - [LICENSE](LICENSE) — Apache-2.0.
