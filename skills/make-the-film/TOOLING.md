@@ -16,7 +16,7 @@ A strong local or cloud GPU (such as a Linux NVIDIA L4, A100, H100, or workstati
 
 ## Tested facts
 
-Measured on headless Linux NVIDIA machines. Where a host environment sheet exists for the machine you are on, use it as the newer source.
+Measured on headless Linux NVIDIA machines. Where the person has given you facts about the machine you are on, use those as the newer source.
 
 - **GPU for headless OpenGL.** On headless Linux NVIDIA containers, the default EGL context can fall back to the CPU renderer (`llvmpipe`) even when `nvidia-smi` shows the GPU. Write a vendor file containing `{"file_format_version":"1.0.0","ICD":{"library_path":"libEGL_nvidia.so.0"}}`, then set `__EGL_VENDOR_LIBRARY_FILENAMES` to that file's absolute path and prepend the NVIDIA library directory to `LD_LIBRARY_PATH` (`/usr/lib64-nvidia` on Google Colab). One reference 1080p scene took 0.39 ms a frame on the GPU and 66 ms on the CPU renderer.
 - **Encoded sound peaks higher than its source.** A film's AAC track can exceed the peak of the WAV it came from. Measure the delivered file.
