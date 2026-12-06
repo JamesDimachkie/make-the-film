@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- `README.md` links to the full announcement film with sound.
 - `README.md` says why: renderers are written from scratch and `SKILL.md` is complete at 57 lines, with the test results behind both. The custom-renderer note is now recommended.
 - `README.md` links to [colab-gpu](https://github.com/JamesDimachkie/colab-gpu), a companion skill for agents without a strong GPU.
 - Fixed the `TOOLING.md` contact-sheet command, which stopped at the first 15 seconds of a film. It now writes paginated sheets (`sheet-%03d.png`) across the full clip.
