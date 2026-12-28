@@ -32,6 +32,13 @@ Measured on headless Linux NVIDIA machines. Where the person has given you facts
 - Loudness and true peak: `ffmpeg -hide_banner -nostats -i film.mp4 -map 0:a:0 -af ebur128=peak=true -f null -`
 - Paginated sheets across a full clip (30 tiles per sheet at 2 fps): `ffmpeg -i film.mp4 -vf "fps=2,scale=480:-1,tile=6x5" sheet-%03d.png`
 
+## Identity continuity for generated characters
+
+- Keep one approved reference frame per recurring character, chosen at delivery size, and never quietly replace it mid-film; a new reference is a new character as far as the viewer is concerned.
+- Compare first, middle and last frames of every shot against the reference side by side, not from memory. Grade each shot: pass (same person), minor (hair/marks shift, still recognisable), major (a stranger would say it is a different person).
+- Minor drift in a fast or wide shot usually survives; major drift in a close-up does not. Repair major drift in that shot only — regenerate it, trim to the frames before the drift, or cut to a reaction shot — instead of re-rolling shots that already pass.
+- Record the grade per shot next to the workprint, so a later pass can tell whether it helped or traded one drift for another.
+
 ## Sound you cannot hear
 
 Most agents cannot play audio back to themselves. Measure levels on the delivered sound and compare its cue times with the picture's events. That shows the cues land and the levels are safe. It cannot tell you whether an impact feels right or one sound masks another, so report balance and feel as unheard.
