@@ -38,7 +38,7 @@ Done when the workprint plays end to end with sound and you have looked at frame
 
 ## 4. Look, name, change
 
-Look where films break: the first frame, the last frame, both sides of every join, the fastest motion at full size, anything small that has to be read. For each thing that bothers you, name what a viewer would miss or misread at that moment. Change the part that causes it, whether that is a pose, a hold, a shot or the way that shot is made, and look at the same place again. Keep what already works.
+Look where films break: the first frame, the last frame, both sides of every join, the fastest motion at full size, anything small that has to be read. If a character recurs across generated shots, put the first, middle and last frame of each shot beside one approved reference frame of that character: identity drift is invisible frame by frame and obvious side by side. For each thing that bothers you, name what a viewer would miss or misread at that moment. Change the part that causes it, whether that is a pose, a hold, a shot or the way that shot is made, and look at the same place again. Keep what already works.
 
 Done when a pass over those places leaves nothing unresolved that matters to the brief.
 
